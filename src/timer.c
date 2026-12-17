@@ -106,7 +106,7 @@ static __inline__ void _delay_loop_long(unsigned long _n){
 }
 
 // char is 8 bit, short is 16 bit, long is 32 bit
-static __inline__ void _delay_cal(unsigned long _ticks){
+static volatile __inline__ void  _delay_cal(unsigned long _ticks){
     unsigned char _padding;
     unsigned long _loops; 
 
@@ -151,14 +151,14 @@ static __inline__ void _delay_cal(unsigned long _ticks){
     if(_padding == 12){ _NOP12();}
 }
 
-static __inline__ void delay_us(unsigned short _time){
+__inline__ void delay_us(unsigned short _time){
     _delay_cal((unsigned long) ((F_CPU * _time) / 1.0e6) + 0.5);
 }
 
-static __inline__ void delay_ms(unsigned short _time){
+__inline__ void delay_ms(unsigned short _time){
     _delay_cal((unsigned long) ((F_CPU * _time) / 1.0e3) + 0.5);
 }
 
-static __inline__ void delay_s(unsigned short _time){
+__inline__ void delay_s(unsigned short _time){
     _delay_cal((unsigned long) ((F_CPU * _time)) + 0.5);
 }

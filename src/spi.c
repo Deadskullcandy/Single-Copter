@@ -7,20 +7,25 @@ void SPI_MasterInit(void){
     SPSR |= (1 << SPI2X);
 }
 
-static void SPI_MasterTransmit(unsigned char cAddress){
-    SPDR = cAddress;
+void SPI_MasterTransmit(unsigned char cValue){
+    SPDR = cValue;
     while(!(SPSR & (1<<SPIF)));
 }
 
 void SPI_MasterTransmit(unsigned char cAddress, unsigned char cData){
+    cAddress &= ~(1 << 7);
     SPI_MasterTransmit(cAddress);
-    SPDR = cData;
-    while(!(SPSR & (1<<SPIF)));
+    SPI_MasterTransmit(cData);
 }
 
+unsigned char SPI_MasterRecive_Dummyread(){
+    SPI_MasterTransmit(0x00);
+    return SPDR;
+}
 
 char SPI_MasterRecive(unsigned char cAddress){
-    SPDR = cAddress;
-    while(!(SPSR & (1<<SPIF)));
+    cAddress |= (1 << 7);
+    SPI_MasterTransmit(cAddress);
+    SPI_MasterTransmit(0x00);
     return SPDR;
 }

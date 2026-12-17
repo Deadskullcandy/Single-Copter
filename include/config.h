@@ -16,5 +16,16 @@
 #define PORTB3 3
 #define PORTB2 2
 
+typedef struct {
+    signed short Gyro_x;
+    signed short Gyro_y;
+    signed short Gyro_z;
+
+    signed short Accel_x;
+    signed short Accel_y;
+    signed short Accel_z;
+
+}IMU_Data;
+extern IMU_Data imu;
 
 #endif

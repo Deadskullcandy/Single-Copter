@@ -2,9 +2,10 @@
 #include "spi.h"
 
 
+IMU_Data imu;
+
 int main(void)
 {
-
 
     while (1)
     {

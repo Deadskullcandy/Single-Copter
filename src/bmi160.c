@@ -56,7 +56,7 @@ _Bool InitializeBMI160(){
 
 }
 
-void BMI160_read(unsigned char _register){
+unsigned char BMI160_read(unsigned char _register){
     PORTB |= (1 << CS_PIN);
     SPI_MasterRecive(_register);
     PORTB &= ~(1 << CS_PIN);
@@ -64,10 +64,23 @@ void BMI160_read(unsigned char _register){
 
 void BMI160_write(unsigned char _register, unsigned char _Data){
     PORTB |= (1 << CS_PIN);
-    SPI_MasterRecive(_register, _Data);
+    SPI_MasterTransmit(_register, _Data);
     PORTB &= ~(1 << CS_PIN);
 }
 
 void BMI160_burst_read(){
-    
+    PORTB |= (1 << CS_PIN);
+    imu.Gyro_x = SPI_MasterRecive(0x0C);
+    imu.Gyro_x |= (unsigned short) SPI_MasterRecive_Dummyread(0x00) << 8;
+    imu.Gyro_y = SPI_MasterRecive_Dummyread(0x00);
+    imu.Gyro_y |= (unsigned short) SPI_MasterRecive_Dummyread(0x00) << 8;
+    imu.Gyro_z = SPI_MasterRecive_Dummyread(0x00);
+    imu.Gyro_z |= (unsigned short) SPI_MasterRecive_Dummyread(0x00) << 8;
+    imu.Accel_x = SPI_MasterRecive_Dummyread(0x00);
+    imu.Accel_x |= (unsigned short) SPI_MasterRecive_Dummyread(0x00) << 8;
+    imu.Accel_y = SPI_MasterRecive_Dummyread(0x00);
+    imu.Accel_y |= (unsigned short) SPI_MasterRecive_Dummyread(0x00) << 8;
+    imu.Accel_z = SPI_MasterRecive_Dummyread(0x00);
+    imu.Accel_z |= (unsigned short) SPI_MasterRecive_Dummyread(0x00) << 8;
+    PORTB &= ~(1 << CS_PIN);
 }
