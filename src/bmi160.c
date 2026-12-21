@@ -1,7 +1,7 @@
 #include "config.h"
 #define CS_PIN 2
 
-_Bool InitializeBMI160(){
+_Bool InitializeBMI160(void){
 
     DDRB |= (1 << DDB2);
     SPI_MasterInit(); // Set up arudino for SPI
@@ -52,7 +52,17 @@ _Bool InitializeBMI160(){
     PORTB &= ~(1 << CS_PIN);
 
     SPI_MasterRecive(0x7F); // Dummy read
+    
     return 1;
+
+
+
+    //BMI160_burst_read()
+
+    //FOC_CONF |= (1 << foc_gry_en) | ( 0b00 << )
+
+
+
 
 }
 
@@ -68,19 +78,20 @@ void BMI160_write(unsigned char _register, unsigned char _Data){
     PORTB &= ~(1 << CS_PIN);
 }
 
-void BMI160_burst_read(){
+void BMI160_burst_read(void){
     PORTB |= (1 << CS_PIN);
-    imu.Gyro_x = SPI_MasterRecive(0x0C);
-    imu.Gyro_x |= (unsigned short) SPI_MasterRecive_Dummyread(0x00) << 8;
-    imu.Gyro_y = SPI_MasterRecive_Dummyread(0x00);
-    imu.Gyro_y |= (unsigned short) SPI_MasterRecive_Dummyread(0x00) << 8;
-    imu.Gyro_z = SPI_MasterRecive_Dummyread(0x00);
-    imu.Gyro_z |= (unsigned short) SPI_MasterRecive_Dummyread(0x00) << 8;
-    imu.Accel_x = SPI_MasterRecive_Dummyread(0x00);
-    imu.Accel_x |= (unsigned short) SPI_MasterRecive_Dummyread(0x00) << 8;
-    imu.Accel_y = SPI_MasterRecive_Dummyread(0x00);
-    imu.Accel_y |= (unsigned short) SPI_MasterRecive_Dummyread(0x00) << 8;
-    imu.Accel_z = SPI_MasterRecive_Dummyread(0x00);
-    imu.Accel_z |= (unsigned short) SPI_MasterRecive_Dummyread(0x00) << 8;
+    imu_bmi160.Gyro_x = SPI_MasterRecive(0x0C);
+    imu_bmi160.Gyro_x |= (unsigned short) SPI_MasterRecive_Dummyread(0x00) << 8;
+    imu_bmi160.Gyro_y = SPI_MasterRecive_Dummyread(0x00);
+    imu_bmi160.Gyro_y |= (unsigned short) SPI_MasterRecive_Dummyread(0x00) << 8;
+    imu_bmi160.Gyro_z = SPI_MasterRecive_Dummyread(0x00);
+    imu_bmi160.Gyro_z |= (unsigned short) SPI_MasterRecive_Dummyread(0x00) << 8;
+    imu_bmi160.Accel_x = SPI_MasterRecive_Dummyread(0x00);
+    imu_bmi160.Accel_x |= (unsigned short) SPI_MasterRecive_Dummyread(0x00) << 8;
+    imu_bmi160.Accel_y = SPI_MasterRecive_Dummyread(0x00);
+    imu_bmi160.Accel_y |= (unsigned short) SPI_MasterRecive_Dummyread(0x00) << 8;
+    imu_bmi160.Accel_z = SPI_MasterRecive_Dummyread(0x00);
+    imu_bmi160.Accel_z |= (unsigned short) SPI_MasterRecive_Dummyread(0x00) << 8;
     PORTB &= ~(1 << CS_PIN);
 }
+

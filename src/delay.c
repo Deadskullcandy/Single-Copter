@@ -72,7 +72,7 @@ static __inline__ void _NOP12(){
 }
 
 static __inline__ void _delay_loop_char(unsigned char _n){
-    __asm__ (
+    __asm__ volatile(
         "1: dec %0 "   "\n\t"
         "   breq 2f"   "\n\t"
         "2: brne 1b"   "\n\t"
@@ -83,7 +83,7 @@ static __inline__ void _delay_loop_char(unsigned char _n){
 }
 
 static __inline__ void _delay_loop_short(unsigned short _n){
-    __asm__ (
+    __asm__ volatile(
         "1: sbwi %0,1" "\n\t"
         "   brne 1b. " "\n\t"
         "   nop.     " "\n\t"
@@ -93,7 +93,7 @@ static __inline__ void _delay_loop_short(unsigned short _n){
 }
 
 static __inline__ void _delay_loop_long(unsigned long _n){
-    __asm__ (
+    __asm__ volatile(
         "1: sbiw %A0,1           "  "\n\t" 
         "   sbc  %C0,__zero_reg__"  "\n\t" 
         "   sbc  %D0,__zero_reg__"  "\n\t" 

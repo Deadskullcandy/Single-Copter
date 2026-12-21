@@ -16,6 +16,13 @@
 #define PORTB3 3
 #define PORTB2 2
 
+
+#define FOC_CONF (*(volatile unsigned char *) 0x69)
+#define foc_gry_en 6
+#define foc_acc_x 4
+#define foc_acc_y 2
+#define foc_acc_z 0
+
 typedef struct {
     signed short Gyro_x;
     signed short Gyro_y;
@@ -26,6 +33,11 @@ typedef struct {
     signed short Accel_z;
 
 }IMU_Data;
-extern IMU_Data imu;
+
+extern IMU_Data imu_bmi160;
+extern IMU_Data imu_mpu6050;
+
+
+
 
 #endif
