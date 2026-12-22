@@ -33,7 +33,7 @@
 #define TIFR1 (*( volatile unsigned char *) 0x36)
 #define OCF1A 1
 
-// Global Interupts
+// SoftwareSerial
 
 
 
